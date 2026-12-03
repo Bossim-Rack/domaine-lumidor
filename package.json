@@ -1,0 +1,20 @@
+{
+  "name": "domaine-lumidor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Le Domaine Lumidor : site sur GitHub Pages (docs/) + serveur Google Apps Script avec Google Sheets (serveur/)",
+  "type": "module",
+  "scripts": {
+    "apercu": "node outils/apercu.mjs",
+    "connexion": "clasp login",
+    "serveur:envoyer": "clasp push -f",
+    "serveur:publier": "node outils/publier-serveur.mjs",
+    "site:publier": "node outils/publier-site.mjs"
+  },
+  "devDependencies": {
+    "@google/clasp": "2.4.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+  <title>Le Domaine Lumidor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="decor" id="decor" aria-hidden="true"></div>
+  <script>
+(function () {
+  var W = 1600, H = 900, o = [];
+  var graine = 7;
+  function rnd() { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; }
+  function uni(a, b) { return a + (b - a) * rnd(); }
+  function f(n) { return Math.round(n); }
+  o.push('<svg class="decor-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMinYMax slice" xmlns="http://www.w3.org/2000/svg"><defs>' +
+    '<linearGradient id="dCiel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9edcc"/><stop offset=".45" stop-color="#f6d996"/><stop offset=".7" stop-color="#efb860"/><stop offset="1" stop-color="#e39a3e"/></linearGradient>' +
+    '<radialGradient id="dSoleil" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8"/><stop offset=".25" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="dMontLoin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7b7a4"/><stop offset="1" stop-color="#d9b98a"/></linearGradient>' +
+    '<linearGradient id="dMontMi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7a63"/><stop offset="1" stop-color="#a98a5c"/></linearGradient>' +
+    '<linearGradient id="dPre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a945"/><stop offset="1" stop-color="#8d7a2c"/></linearGradient>' +
+    '<linearGradient id="dPre2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a99232"/><stop offset="1" stop-color="#6b5a1e"/></linearGradient>' +
+    '<linearGradient id="dPaille" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9842c"/><stop offset=".45" stop-color="#eac06a"/><stop offset="1" stop-color="#9c6a1e"/></linearGradient>' +
+    '<linearGradient id="dBrume" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dca0" stop-opacity="0"/><stop offset="1" stop-color="#f7dca0" stop-opacity=".75"/></linearGradient></defs>');
+  o.push('<rect width="' + W + '" height="' + H + '" fill="url(#dCiel)"/>');
+  o.push('<circle cx="1170" cy="440" r="330" fill="url(#dSoleil)"/><circle cx="1170" cy="440" r="46" fill="#fff8df" opacity=".9"/>');
+  [[300, 180, 1], [820, 120, .8], [1400, 230, 1.1]].forEach(function (n) {
+    var cx = n[0], cy = n[1], s = n[2];
+    o.push('<g fill="#fff6dc" opacity=".55"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + f(140 * s) + '" ry="' + f(18 * s) + '"/><ellipse cx="' + f(cx + 60 * s) + '" cy="' + f(cy - 12 * s) + '" rx="' + f(80 * s) + '" ry="' + f(16 * s) + '"/></g>');
+  });
+  function chaine(y0, pics, fill) {
+    var pts = [[0, H], [0, y0]];
+    pics.forEach(function (p, i) {
+      if (i > 0) pts.push([(pics[i - 1][0] + p[0]) / 2, y0 - Math.min(p[1], pics[i - 1][1]) * 0.35]);
+      pts.push([p[0], y0 - p[1]]);
+    });
+    pts.push([W, y0 - 40], [W, H]);
+    o.push('<path fill="' + fill + '" d="M' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' L') + 'Z"/>');
+    pics.forEach(function (p) {
+      var x = p[0], h = p[1];
+      if (h < 170) return;
+      var t = y0 - h, d = h * 0.28;
+      o.push('<path fill="#fffaf0" opacity=".9" d="M' + x + ',' + f(t) + ' L' + f(x + d * .75) + ',' + f(t + d) + ' L' + f(x + d * .35) + ',' + f(t + d * .8) + ' L' + f(x + d * .05) + ',' + f(t + d * 1.05) + ' L' + f(x - d * .3) + ',' + f(t + d * .78) + ' L' + f(x - d * .7) + ',' + f(t + d) + 'Z"/>');
+    });
+  }
+  chaine(560, [[90, 180], [330, 300], [560, 210], [780, 340], [1000, 240], [1250, 320], [1480, 200]], 'url(#dMontLoin)');
+  o.push('<rect y="380" width="' + W + '" height="240" fill="url(#dBrume)"/>');
+  chaine(630, [[0, 120], [220, 200], [470, 150], [700, 230], [960, 170], [1200, 210], [1450, 140], [1600, 170]], 'url(#dMontMi)');
+  o.push('<path fill="#6d5a30" d="M0,' + H + ' L0,640 L' + W + ',640 L' + W + ',' + H + 'Z"/>');
+  var pins = [];
+  for (var x = -20; x < W + 20; x += uni(14, 26)) {
+    var y = 660 + 18 * Math.sin(x / 170), h = uni(55, 95), w = h * 0.32;
+    pins.push('M' + f(x) + ',' + f(y - h) + ' L' + f(x + w * .55) + ',' + f(y - h * .55) + ' L' + f(x + w * .3) + ',' + f(y - h * .55) + ' L' + f(x + w) + ',' + f(y) + ' L' + f(x - w) + ',' + f(y) + ' L' + f(x - w * .3) + ',' + f(y - h * .55) + ' L' + f(x - w * .55) + ',' + f(y - h * .55) + 'Z');
+  }
+  o.push('<path fill="#5b4a2c" opacity=".85" d="' + pins.join(' ') + '"/>');
+  o.push('<path fill="url(#dPre)" d="M0,' + H + ' L0,700 Q300,660 650,700 T1250,690 Q1450,680 1600,700 L1600,' + H + 'Z"/>');
+  o.push('<path fill="url(#dPre2)" d="M0,' + H + ' L0,790 Q420,740 860,785 T1600,770 L1600,' + H + 'Z"/>');
+  var lav = [];
+  for (var r = 0; r < 5; r++) {
+    for (var i = 0; i < 55; i++) {
+      var lx = 60 + i * 28 + r * 9 + uni(-4, 4);
+      if (lx > 520 && lx < 1050 && r < 3) continue;
+      lav.push('<ellipse cx="' + f(lx) + '" cy="' + f(715 + r * 14 + uni(-2, 2)) + '" rx="5" ry="2.6"/>');
+    }
+  }
+  o.push('<g fill="#8a6fa8" opacity=".75">' + lav.join('') + '</g>');
+  var couleurs = ['#f6d35b', '#fff2c4', '#b58ad0', '#f0a64a'], fl = [];
+  for (var k = 0; k < 170; k++) {
+    fl.push('<circle cx="' + f(uni(0, W)) + '" cy="' + f(uni(800, 895)) + '" r="' + uni(1.8, 3.6).toFixed(1) + '" fill="' + couleurs[Math.floor(rnd() * 4)] + '"/>');
+  }
+  o.push('<g opacity=".9">' + fl.join('') + '</g>');
+  function ruche(x, y, s) {
+    var g = '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')"><ellipse cx="0" cy="4" rx="58" ry="9" fill="#4a3a18" opacity=".35"/>' +
+      '<rect x="-52" y="-6" width="104" height="10" rx="3" fill="#6a4a22"/>' +
+      '<path d="M-46,-6 C-50,-60 -28,-96 0,-98 C28,-96 50,-60 46,-6Z" fill="url(#dPaille)"/>';
+    for (var yy = -90; yy < -6; yy += 10) {
+      var hw = 46 * Math.sqrt(Math.max(0, 1 - Math.pow((yy + 6) / -92, 2) * 0.9));
+      g += '<path d="M' + (-hw).toFixed(1) + ',' + yy + ' Q0,' + (yy + 5) + ' ' + hw.toFixed(1) + ',' + yy + '" stroke="#8a5c18" stroke-width="2" fill="none" opacity=".6"/>';
+    }
+    return g + '<path d="M-9,-6 Q0,-20 9,-6Z" fill="#2b1d0e"/></g>';
+  }
+  o.push(ruche(170, 850, 0.9), ruche(290, 868, 1.05), ruche(1420, 858, 0.95));
+  [[240, 760], [330, 790], [1380, 770], [1460, 745], [260, 720]].forEach(function (b) {
+    o.push('<g transform="translate(' + b[0] + ',' + b[1] + ')"><ellipse rx="5" ry="3.4" fill="#e3a51e"/><path d="M-1.5,-3.3v6.6M1.5,-3.3v6.6" stroke="#2b1d0e" stroke-width="1.3"/><ellipse cx="-1" cy="-4" rx="3" ry="2" fill="#fff" opacity=".8"/></g>');
+  });
+  o.push('</svg>');
+  document.getElementById('decor').innerHTML = o.join('');
+})();
+  </script>
+  <!-- Écran de connexion -->
+  <section id="ecran-connexion" class="connexion">
+    <form id="form-connexion" class="carte connexion-carte">
+      <div class="blason"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gmiel1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d377"/><stop offset=".6" stop-color="#d99a1e"/><stop offset="1" stop-color="#a86c0c"/></linearGradient></defs><path d="M32 3l25 14.5v29L32 61 7 46.5v-29z" fill="#2b1d0e" stroke="#d99a1e" stroke-width="2.5"/><path d="M32 11l18 10.5v21L32 53 14 42.5v-21z" fill="url(#gmiel1)"/><path d="M32 19c4.5 6.5 7 10.6 7 14a7 7 0 0 1-14 0c0-3.4 2.5-7.5 7-14z" fill="#fff6d8" opacity=".85"/><path d="M32 3v8M57 17.5l-7 4M57 46.5l-7-4M32 61v-8M7 46.5l7-4M7 17.5l7 4" stroke="#d99a1e" stroke-width="1.5" opacity=".6"/></svg></div>
+      <h1 id="nom-app-connexion">Le Domaine Lumidor</h1>
+      <p class="sous">Domaine apicole · Bordeciel</p>
+      <div class="filet"></div>
+      <label>Identifiant<select name="identifiant" id="choix-compte" required><option value="">Chargement des comptes…</option></select></label>
+      <label>Mot de passe<input name="mdp" type="password" autocomplete="current-password" required></label>
+      <button class="btn primaire" type="submit">Entrer au domaine</button>
+      <p id="erreur-connexion" class="erreur"></p>
+      <button class="btn" type="button" id="btn-carte-publique">Voir la carte des produits</button>
+    </form>
+  </section>
+
+  <!-- Carte des produits publique (sans connexion) -->
+  <section id="ecran-carte" class="connexion cache">
+    <div class="carte connexion-carte" style="max-width:760px">
+      <h1 id="carte-titre">Le Domaine Lumidor</h1>
+      <p class="sous">Carte des produits</p>
+      <div class="filet"></div>
+      <div id="carte-liste" style="text-align:left"><p class="note">Chargement…</p></div>
+      <button class="btn primaire" type="button" id="btn-carte-pdf">Télécharger la carte (PDF)</button>
+      <button class="btn" type="button" id="btn-carte-retour">Se connecter</button>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <section id="ecran-app" class="cache">
+    <header class="entete">
+      <div class="marque"><span class="blason-petit"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gmiel2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d377"/><stop offset=".6" stop-color="#d99a1e"/><stop offset="1" stop-color="#a86c0c"/></linearGradient></defs><path d="M32 3l25 14.5v29L32 61 7 46.5v-29z" fill="#2b1d0e" stroke="#d99a1e" stroke-width="2.5"/><path d="M32 11l18 10.5v21L32 53 14 42.5v-21z" fill="url(#gmiel2)"/><path d="M32 19c4.5 6.5 7 10.6 7 14a7 7 0 0 1-14 0c0-3.4 2.5-7.5 7-14z" fill="#fff6d8" opacity=".85"/><path d="M32 3v8M57 17.5l-7 4M57 46.5l-7-4M32 61v-8M7 46.5l7-4M7 17.5l7 4" stroke="#d99a1e" stroke-width="1.5" opacity=".6"/></svg></span><span><span id="nom-app">Le Domaine Lumidor</span><small>Domaine apicole · Bordeciel</small></span></div>
+      <div class="profil">
+        <span id="profil-nom"></span>
+        <span id="profil-role" class="pastille"></span>
+        <button class="btn lien" id="btn-mdp" type="button">Mot de passe</button>
+        <button class="btn lien" id="btn-deconnexion" type="button">Déconnexion</button>
+      </div>
+    </header>
+    <nav id="onglets" class="onglets"></nav>
+    <main id="vue" class="vue"></main>
+  </section>
+
+  <dialog id="modale">
+    <form id="modale-form" method="dialog">
+      <h2 id="modale-titre"></h2>
+      <div id="modale-champs"></div>
+      <p id="modale-erreur" class="erreur"></p>
+      <div class="actions">
+        <button class="btn" value="annuler" type="button" id="modale-annuler">Annuler</button>
+        <button class="btn primaire" type="submit" id="modale-ok">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="config.js"></script>
+  <script src="serveur.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
